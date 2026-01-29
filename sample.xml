@@ -1,0 +1,17 @@
+<library>
+    <book id="1">
+        <title>The Great Gatsby</title>
+        <author>F. Scott Fitzgerald</author>
+        <year>1925</year>
+        <summary>A story about the Jazz Age.</summary>
+    </book>
+    <book id="2">
+        <title lang="en">1984</title>
+        <author>George Orwell</author>
+        <year>1949</year>
+        <tags>
+            <tag>dystopian</tag>
+            <tag>political</tag>
+        </tags>
+    </book>
+</library>
