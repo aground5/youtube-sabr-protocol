@@ -2,6 +2,7 @@ import argparse
 import json
 import xml.etree.ElementTree as ET
 import sys
+import base64
 
 def elem_to_dict(elem):
     """
@@ -16,6 +17,16 @@ def elem_to_dict(elem):
 
     # Handle text content
     text = elem.text.strip() if elem.text else ""
+
+    # Decode base64 if the attribute says so
+    if elem.get('base64') == 'true' and text:
+        try:
+            decoded_bytes = base64.b64decode(text)
+            text = decoded_bytes.decode('utf-8', errors='replace')
+        except Exception:
+            # If decoding fails, keep original text
+            pass
+
     if text:
         # If there are no attributes and no children, the element is just the text
         if not elem.attrib and len(elem) == 0:
